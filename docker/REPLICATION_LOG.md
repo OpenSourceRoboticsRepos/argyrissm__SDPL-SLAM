@@ -76,7 +76,8 @@ The log shows 142 line-based camera pose optimizations and 8 partial (sliding wi
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/IROS/2024/repos/argyrissm__SDPL-SLAM
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/argyrissm__SDPL-SLAM.git
+cd argyrissm__SDPL-SLAM
 docker build --progress=plain -t osrr/argyrissm__sdpl-slam:demo .
 docker/fetch_data.sh /data/ecervera/replication_scratch/argyrissm__SDPL-SLAM/data    # -> data/kitti_0013 (gdown)
 docker run --rm --name osrr_sdpl -v /data/ecervera/replication_scratch/argyrissm__SDPL-SLAM/data:/data:ro \
