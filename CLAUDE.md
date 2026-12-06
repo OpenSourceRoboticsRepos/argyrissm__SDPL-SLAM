@@ -50,3 +50,10 @@ docker run --rm --name osrr_sdpl -v /path/to/data:/data osrr/argyrissm__sdpl-sla
   `average error` lines and `[demo] RESULT: PASS|FAIL`. Env: `SEQ` (default `/data/kitti_0013`), `CONFIG`
   (default `example/kitti.yaml`), `OUT`.
 - CPU only; no GPU needed.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/argyrissm__sdpl-slam:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/argyrissm__sdpl-slam:demo osrr/argyrissm__sdpl-slam:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
