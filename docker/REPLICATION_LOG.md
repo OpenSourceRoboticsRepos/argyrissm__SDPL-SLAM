@@ -4,23 +4,23 @@ year: 2024
 repo: argyrissm__SDPL-SLAM
 url: https://github.com/argyrissm/SDPL-SLAM
 commit: 11f6f54
-paper: SDPL-SLAM: Introducing Lines in Dynamic Visual SLAM and Multi-Object Tracking
+paper: "SDPL-SLAM: Introducing Lines in Dynamic Visual SLAM and Multi-Object Tracking"
 languages: C++
 ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/fetch_data.sh
 base_image: ubuntu:18.04
-gpu_required: no
+gpu_required: "no"
 data: downloaded authors' preprocessed KITTI raw 2011_09_26 drive 0013 (RGB, depth, PWC-Net flow, Mask R-CNN masks, camera/object GT; 654 MB zip, 144 frames)
 demo: runs example/sdpl_slam (points + lines, flow-optimized, local + full batch BA) on KITTI 0926-0013 under Xvfb and prints camera / object relative motion errors from Tracking::GetMetricError
 run_command: docker build --progress=plain -t osrr/argyrissm__sdpl-slam:demo . && docker/fetch_data.sh <data> && docker run --rm --name osrr_sdpl -v <data>:/data osrr/argyrissm__sdpl-slam:demo
 result: success
-result_detail: KITTI 0926-0013, 143 frames in 54 s CPU: camera Et 0.0731 m / ER 0.0582 deg, objects Et 1.465 m / ER 0.353 deg (paper Table I w. FO: 0.074/0.058, 1.465/0.355); exit 0, [demo] RESULT: PASS
-fixes: apt OpenCV 3.2 lacks cv::SOLVEPNP_AP3P and xfeatures2d -> OpenCV 3.4.16 + contrib from source (nonfree, reduced BUILD_LIST incl. photo/objdetect for legacy opencv/cv.h); unused cv::viz::Viz3d member in Tracking.h removed in image copy (no VTK); missing #include <fstream> in System.cc added in image copy; prebuilt committed .so/binary discarded and rebuilt; cv::imshow windows -> xvfb-run; Results/ dir must exist in CWD for Metrix_error.txt
+result_detail: "KITTI 0926-0013, 143 frames in 54 s CPU: camera Et 0.0731 m / ER 0.0582 deg, objects Et 1.465 m / ER 0.353 deg (paper Table I w. FO: 0.074/0.058, 1.465/0.355); exit 0, [demo] RESULT: PASS"
+fixes: "apt OpenCV 3.2 lacks cv::SOLVEPNP_AP3P and xfeatures2d -> OpenCV 3.4.16 + contrib from source (nonfree, reduced BUILD_LIST incl. photo/objdetect for legacy opencv/cv.h); unused cv::viz::Viz3d member in Tracking.h removed in image copy (no VTK); missing #include <fstream> in System.cc added in image copy; prebuilt committed .so/binary discarded and rebuilt; cv::imshow windows -> xvfb-run; Results/ dir must exist in CWD for Metrix_error.txt"
 image_size: 732 MB
 build_minutes: 9
 work_minutes: 40
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
